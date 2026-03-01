@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,7 +27,8 @@
             padding: 0;
             background-color: var(--bg-color);
             color: var(--text-color);
-            font-family: 'Times New Roman', serif; /* ダークファンタジー風のフォント */
+            font-family: 'Times New Roman', serif;
+            /* ダークファンタジー風のフォント */
             display: flex;
             flex-direction: column;
             min-height: 100vh;
@@ -74,12 +76,71 @@
             color: var(--gold);
         }
 
-        .player-buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+        /* Custom Deck Setup */
+        .custom-deck-setup {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
             width: 100%;
-            max-width: 300px;
+            max-width: 350px;
+            margin-bottom: 20px;
+        }
+
+        .card-counter {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--btn-bg);
+            border: 1px solid var(--btn-border);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .card-counter .label {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .counter-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .counter-btn {
+            background-color: #333;
+            color: var(--text-color);
+            border: 1px solid #555;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1;
+            padding: 0;
+            transition: all 0.2s;
+        }
+
+        .counter-btn:hover {
+            background-color: #555;
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .counter-value {
+            font-size: 1.2rem;
+            min-width: 45px;
+            text-align: center;
+        }
+
+        .start-custom-btn {
+            width: 100%;
+            max-width: 350px;
+            padding: 15px;
+            font-size: 1.2rem;
         }
 
         .btn {
@@ -141,30 +202,33 @@
             font-size: 3rem;
             font-weight: bold;
             background-color: #1a1a1a;
-            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             text-align: center;
             position: relative;
             overflow: hidden;
             text-transform: uppercase;
         }
-        
+
         /* Card Types formatting */
         .card-p1 {
             color: var(--player1-blue);
             text-shadow: 0 0 10px rgba(52, 152, 219, 0.6);
             border-color: var(--player1-blue);
         }
+
         .card-p2 {
             color: var(--player2-green);
             text-shadow: 0 0 10px rgba(46, 204, 113, 0.6);
             border-color: var(--player2-green);
         }
+
         .card-p3 {
             color: var(--player3-orange);
             text-shadow: 0 0 10px rgba(230, 126, 34, 0.6);
             border-color: var(--player3-orange);
         }
+
         .card-p4 {
             color: var(--player4-cyan);
             text-shadow: 0 0 10px rgba(0, 188, 212, 0.6);
@@ -200,7 +264,7 @@
             cursor: pointer;
             font-weight: bold;
             font-family: inherit;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
             transition: transform 0.1s, box-shadow 0.1s;
             margin-bottom: 20px;
             text-transform: uppercase;
@@ -209,9 +273,9 @@
 
         .draw-btn:active {
             transform: translateY(4px);
-            box-shadow: 0 4px 5px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 5px rgba(0, 0, 0, 0.5);
         }
-        
+
         .draw-btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
@@ -252,7 +316,7 @@
 
         /* History Area */
         .history-area {
-            background-color: rgba(0,0,0,0.3);
+            background-color: rgba(0, 0, 0, 0.3);
             border: 1px solid #333;
             border-radius: 5px;
             padding: 10px;
@@ -284,25 +348,45 @@
             display: flex;
             justify-content: space-between;
         }
-        
+
         .history-item:first-child {
             font-weight: bold;
             background-color: rgba(255, 255, 255, 0.05);
         }
 
-        .color-p1 { color: var(--player1-blue); }
-        .color-p2 { color: var(--player2-green); }
-        .color-p3 { color: var(--player3-orange); }
-        .color-p4 { color: var(--player4-cyan); }
-        .color-nemesis { color: var(--nemesis-red); }
-        .color-wild { color: var(--wild-purple); }
+        .color-p1 {
+            color: var(--player1-blue);
+        }
+
+        .color-p2 {
+            color: var(--player2-green);
+        }
+
+        .color-p3 {
+            color: var(--player3-orange);
+        }
+
+        .color-p4 {
+            color: var(--player4-cyan);
+        }
+
+        .color-nemesis {
+            color: var(--nemesis-red);
+        }
+
+        .color-wild {
+            color: var(--wild-purple);
+        }
 
         /* Modals */
         .modal-overlay {
             display: none;
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: rgba(0,0,0,0.8);
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
             z-index: 1000;
             justify-content: center;
             align-items: center;
@@ -317,14 +401,14 @@
             max-width: 90%;
             width: 400px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
         }
 
         .modal h2 {
             color: var(--gold);
             margin-top: 0;
         }
-        
+
         .modal-message {
             margin: 20px 0;
             font-size: 1.2rem;
@@ -365,25 +449,50 @@
             opacity: 0.8;
             box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
         }
-        
+
         /* Animations */
         @keyframes drawAnim {
-            0% { transform: scale(0.8) translateY(-50px); opacity: 0; }
-            50% { transform: scale(1.05) translateY(10px); }
-            100% { transform: scale(1) translateY(0); opacity: 1; }
+            0% {
+                transform: scale(0.8) translateY(-50px);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.05) translateY(10px);
+            }
+
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
         }
-        
+
         .animate-draw {
             animation: drawAnim 0.4s ease-out forwards;
         }
-        
+
         @keyframes shuffleAnim {
-            0% { transform: rotate(0deg); opacity: 1; }
-            25% { transform: rotate(-5deg) translateX(-10px); opacity: 0.5; }
-            75% { transform: rotate(5deg) translateX(10px); opacity: 0.5; }
-            100% { transform: rotate(0deg); opacity: 1; }
+            0% {
+                transform: rotate(0deg);
+                opacity: 1;
+            }
+
+            25% {
+                transform: rotate(-5deg) translateX(-10px);
+                opacity: 0.5;
+            }
+
+            75% {
+                transform: rotate(5deg) translateX(10px);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: rotate(0deg);
+                opacity: 1;
+            }
         }
-        
+
         .animate-shuffle {
             animation: shuffleAnim 0.5s ease-in-out;
         }
@@ -393,55 +502,68 @@
             .container {
                 padding: 10px;
             }
+
             h1 {
                 font-size: 1.2rem;
                 letter-spacing: 1px;
             }
+
             .setup-title {
                 font-size: 1.2rem;
             }
-            .player-buttons {
-                grid-template-columns: 1fr;
-                max-width: 250px;
+
+            .custom-deck-setup {
+                max-width: 100%;
             }
+
             .card-display {
                 height: 200px;
                 font-size: 2.2rem;
             }
+
             .draw-btn {
                 padding: 15px;
                 font-size: 1.5rem;
                 margin-bottom: 15px;
             }
+
             .actions-grid {
                 grid-template-columns: 1fr;
                 gap: 8px;
                 margin-bottom: 15px;
             }
+
             .action-btn {
                 padding: 12px;
                 font-size: 1rem;
             }
+
             #reset-btn {
                 padding: 12px;
                 font-size: 1rem;
             }
+
             .history-title {
                 font-size: 0.9rem;
             }
+
             .history-item {
                 font-size: 0.85rem;
             }
+
             .modal {
                 width: 90%;
                 padding: 15px;
             }
+
             .modal-card {
                 font-size: 1.5rem;
             }
+
             .modal-buttons {
                 flex-direction: column;
             }
+
             .modal-btn {
                 width: 100%;
                 padding: 12px;
@@ -449,6 +571,7 @@
         }
     </style>
 </head>
+
 <body>
     <header>
         <h1>Aeon's End Turns</h1>
@@ -457,13 +580,64 @@
     <div class="container">
         <!-- Setup Screen -->
         <div id="setup-screen">
-            <h2 class="setup-title">プレイヤーー数を選択</h2>
-            <div class="player-buttons">
-                <button class="btn" onclick="startGame(1)">1人プレイ</button>
-                <button class="btn" onclick="startGame(2)">2人プレイ</button>
-                <button class="btn" onclick="startGame(3)">3人プレイ</button>
-                <button class="btn" onclick="startGame(4)">4人プレイ</button>
+            <h2 class="setup-title">デッキ構成を選択 (最大6枚)</h2>
+            <div class="total-count" style="color: var(--gold); margin-bottom: 15px; font-size: 1.2rem;">
+                合計: <span id="custom-total">0</span> / 6 枚
             </div>
+
+            <div class="custom-deck-setup">
+                <div class="card-counter">
+                    <span class="label color-p1">PLAYER 1</span>
+                    <div class="counter-controls">
+                        <button class="counter-btn" onclick="updateCustomDeck('P1', -1)">-</button>
+                        <span class="counter-value" id="count-P1">0</span>
+                        <button class="counter-btn" onclick="updateCustomDeck('P1', 1)">+</button>
+                    </div>
+                </div>
+                <div class="card-counter">
+                    <span class="label color-p2">PLAYER 2</span>
+                    <div class="counter-controls">
+                        <button class="counter-btn" onclick="updateCustomDeck('P2', -1)">-</button>
+                        <span class="counter-value" id="count-P2">0</span>
+                        <button class="counter-btn" onclick="updateCustomDeck('P2', 1)">+</button>
+                    </div>
+                </div>
+                <div class="card-counter">
+                    <span class="label color-p3">PLAYER 3</span>
+                    <div class="counter-controls">
+                        <button class="counter-btn" onclick="updateCustomDeck('P3', -1)">-</button>
+                        <span class="counter-value" id="count-P3">0</span>
+                        <button class="counter-btn" onclick="updateCustomDeck('P3', 1)">+</button>
+                    </div>
+                </div>
+                <div class="card-counter">
+                    <span class="label color-p4">PLAYER 4</span>
+                    <div class="counter-controls">
+                        <button class="counter-btn" onclick="updateCustomDeck('P4', -1)">-</button>
+                        <span class="counter-value" id="count-P4">0</span>
+                        <button class="counter-btn" onclick="updateCustomDeck('P4', 1)">+</button>
+                    </div>
+                </div>
+                <div class="card-counter">
+                    <span class="label color-nemesis">NEMESIS</span>
+                    <div class="counter-controls">
+                        <button class="counter-btn" onclick="updateCustomDeck('Nemesis', -1)">-</button>
+                        <span class="counter-value" id="count-Nemesis">0</span>
+                        <button class="counter-btn" onclick="updateCustomDeck('Nemesis', 1)">+</button>
+                    </div>
+                </div>
+                <div class="card-counter">
+                    <span class="label color-wild">WILD</span>
+                    <div class="counter-controls">
+                        <button class="counter-btn" onclick="updateCustomDeck('Wild', -1)">-</button>
+                        <span class="counter-value" id="count-Wild">0</span>
+                        <button class="counter-btn" onclick="updateCustomDeck('Wild', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="start-custom-btn" class="btn start-custom-btn" onclick="startCustomGame()" disabled>ゲーム開始
+                (あと6枚)</button>
         </div>
 
         <!-- Game Screen -->
@@ -482,12 +656,14 @@
             <button id="draw-btn" class="draw-btn" onclick="drawCard()">DRAW</button>
 
             <div class="actions-grid">
-                <button id="peek-btn" class="action-btn" onclick="peekTopCard()">Peek (山札確認)</button>
-                <button id="reload-btn" class="action-btn" onclick="reloadNemesis()">Reload (再装填)</button>
-                <button id="undo-btn" class="action-btn" onclick="undo()">Undo (戻す)</button>
+                <button id="peek-btn" class="action-btn" onclick="peekTopCard()">山札のトップを確認</button>
+                <button id="reload-btn" class="action-btn" onclick="reloadNemesis()">ネメシスカードを戻す</button>
+                <button id="undo-btn" class="action-btn" onclick="undo()">ひとつ前に戻す</button>
             </div>
-            
-            <button id="reset-btn" class="action-btn" style="width: 100%; margin-bottom: 20px; border-color: #880000; color: #cc6666;" onclick="confirmReset()">リセットして最初から</button>
+
+            <button id="reset-btn" class="action-btn"
+                style="width: 100%; margin-bottom: 20px; border-color: #880000; color: #cc6666;"
+                onclick="confirmReset()">リセットして最初から</button>
 
             <div class="history-area">
                 <h3 class="history-title">捨て札 (履歴)</h3>
@@ -523,12 +699,13 @@
     </div>
 
     <script>
-        // デッキ構成ルール
-        const DECK_CONFIGS = {
-            1: ["P1", "P1", "P1", "Wild", "Nemesis", "Nemesis"],
-            2: ["P1", "P1", "P2", "P2", "Nemesis", "Nemesis"],
-            3: ["P1", "P2", "P3", "Wild", "Nemesis", "Nemesis"],
-            4: ["P1", "P2", "P3", "P4", "Nemesis", "Nemesis"]
+        // カスタムデッキ状態 (初期値: 2人プレイ相当の6枚)
+        let customDeckCounts = {
+            "P1": 2, "P2": 2, "P3": 0, "P4": 0, "Nemesis": 2, "Wild": 0
+        };
+
+        const CUSTOM_DECK_LIMITS = {
+            "P1": 2, "P2": 2, "P3": 1, "P4": 1, "Nemesis": 2, "Wild": 1
         };
 
         // 表示用ラベル
@@ -549,7 +726,7 @@
             "Wild": "card-wild",
             "Nemesis": "card-nemesis"
         };
-        
+
         const COLOR_CLASSES = {
             "P1": "color-p1",
             "P2": "color-p2",
@@ -594,22 +771,70 @@
             updateButtons();
         }
 
+        function updateCustomDeckUI() {
+            let total = 0;
+            for (let card in customDeckCounts) {
+                total += customDeckCounts[card];
+                document.getElementById(`count-${card}`).innerHTML = `${customDeckCounts[card]}<span style="font-size:0.8rem; color:#888;">/${CUSTOM_DECK_LIMITS[card]}</span>`;
+            }
+            document.getElementById('custom-total').innerText = total;
+
+            const startBtn = document.getElementById('start-custom-btn');
+            if (total === 6) {
+                startBtn.disabled = false;
+                startBtn.innerText = "ゲーム開始";
+                startBtn.style.color = "var(--gold)";
+                startBtn.style.borderColor = "var(--gold)";
+            } else {
+                startBtn.disabled = true;
+                startBtn.innerText = `ゲーム開始 (あと${6 - total}枚)`;
+                startBtn.style.color = "";
+                startBtn.style.borderColor = "";
+            }
+        }
+
+        function updateCustomDeck(card, delta) {
+            let total = 0;
+            for (let c in customDeckCounts) {
+                total += customDeckCounts[c];
+            }
+
+            if (delta < 0 && customDeckCounts[card] <= 0) return;
+            if (delta > 0 && total >= 6) return;
+            if (delta > 0 && customDeckCounts[card] >= CUSTOM_DECK_LIMITS[card]) return;
+
+            customDeckCounts[card] += delta;
+            updateCustomDeckUI();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateCustomDeckUI();
+        });
+
         // ゲーム開始
-        function startGame(playerCount) {
-            state.playerCount = playerCount;
+        function startCustomGame() {
+            let initialDeck = [];
+            for (let card in customDeckCounts) {
+                for (let i = 0; i < customDeckCounts[card]; i++) {
+                    initialDeck.push(card);
+                }
+            }
+
+            if (initialDeck.length !== 6) return;
+
+            state.playerCount = 0;
             state.round = 1;
             state.discard = [];
             state.currentCard = null;
             state.history = [];
-            
-            const baseDeck = DECK_CONFIGS[playerCount];
-            state.deck = shuffle(baseDeck);
-            
+
+            state.deck = shuffle(initialDeck);
+
             document.getElementById('setup-screen').style.display = 'none';
             document.getElementById('game-screen').style.display = 'flex';
-            
+
             render();
-            showModal("ゲーム開始", `ラウンド ${state.round} が始まります。<br>デッキをシャッフルしました。`, [{text:"OK", primary:true, onClick:"closeMsgModal()"}]);
+            showModal("ゲーム開始", `ラウンド ${state.round} が始まります。<br>デッキをシャッフルしました。`, [{ text: "OK", primary: true, onClick: "closeMsgModal()" }]);
         }
 
         // ドロー
@@ -623,21 +848,21 @@
 
             // カードを引く
             const card = state.deck.shift();
-            
+
             // 現在のカードを捨て札に（前回引いたカードがあれば）
             if (state.currentCard) {
                 state.discard.push(state.currentCard);
             }
-            
+
             state.currentCard = card;
-            
+
             // アニメーション用にクラスを一度削除して追加
             const displayEl = document.getElementById('card-display');
             displayEl.classList.remove('animate-draw');
-            
+
             // リフローを強制
             void displayEl.offsetWidth;
-            
+
             render();
             displayEl.classList.add('animate-draw');
 
@@ -655,62 +880,62 @@
         // 自動リセット（次のラウンドへ）
         function autoResetRound() {
             saveState();
-            
+
             // 現在のカードも捨て札へ
             if (state.currentCard) {
                 state.discard.push(state.currentCard);
             }
-            
+
             // 捨て札全てをデッキにしてシャッフル
             state.deck = shuffle([...state.discard]);
             state.discard = [];
             state.currentCard = null;
             state.round++;
-            
+
             const displayEl = document.getElementById('card-display');
             displayEl.classList.add('animate-shuffle');
             setTimeout(() => displayEl.classList.remove('animate-shuffle'), 500);
 
             render();
-            showModal("ラウンド終了", `ラウンド ${state.round} を開始します。<br>全てのカードをシャッフルしました。`, [{text:"OK", primary:true, onClick:"closeMsgModal()"}]);
+            showModal("ラウンド終了", `ラウンド ${state.round} を開始します。<br>全てのカードをシャッフルしました。`, [{ text: "OK", primary: true, onClick: "closeMsgModal()" }]);
         }
 
         // Peek機能: 山札のトップを見る
         let peekedCard = null;
         function peekTopCard() {
             if (state.deck.length === 0) {
-                showModal("エラー", "山札がありません。", [{text:"閉じる", onClick:"closeMsgModal()"}]);
+                showModal("エラー", "山札がありません。", [{ text: "閉じる", onClick: "closeMsgModal()" }]);
                 return;
             }
-            
+
             peekedCard = state.deck[0];
-            
+
             const modal = document.getElementById('peek-modal');
             const display = document.getElementById('peek-card-display');
-            
+
             display.innerText = CARD_LABELS[peekedCard];
             display.className = `modal-card ${CARD_CLASSES[peekedCard]}`;
-            
+
             modal.style.display = 'flex';
         }
 
         function closePeekModal(discardIt) {
             document.getElementById('peek-modal').style.display = 'none';
-            
+
             if (discardIt) {
                 saveState();
-                
+
                 // トップカードを引き、そのまま捨て札へ (ドロー表示には出さない)
                 const card = state.deck.shift();
-                
+
                 // 現在表示中のカードがあれば、それも捨て札に入れるべきか？
                 // Aeon's Endのルール的にはDiscard(捨てる)なので、そのまま捨て札山に送る。
                 // 画面UIの currentCard は変えないでおく（またはクリアする）。
                 // ここでは「引いたカードとして履歴に乗るが、メイン画面の中央表示は更新しない」とする。
                 state.discard.push(card);
-                
+
                 render();
-                showModal("Peek 結果", `確認した ${CARD_LABELS[card]} を捨て札にしました。`, [{text:"OK", onClick:"closeMsgModal()"}]);
+                showModal("Peek 結果", `確認した ${CARD_LABELS[card]} を捨て札にしました。`, [{ text: "OK", onClick: "closeMsgModal()" }]);
             }
             peekedCard = null;
         }
@@ -722,18 +947,18 @@
             // reloadできるべきか？ ルール上、解決済みのカードはDiscardパイルに置かれるはず。
             // 厳密には "現在表示中のカード" ＝ "解決中 または 引いた直後"
             // Reload は通常カードの効果などで発動するので、捨て札から探す。
-            
+
             const nemesisIndices = state.discard.reduce((acc, card, idx) => {
                 if (card === "Nemesis") acc.push(idx);
                 return acc;
             }, []);
-            
+
             // 現在表示中のカードがネメシスの場合はどうするか？
             // UIでは引いた直後に中央に表示されたままになっている。
             let currentIsNemesis = (state.currentCard === "Nemesis");
 
             if (nemesisIndices.length === 0 && !currentIsNemesis) {
-                showModal("Reload 失敗", "捨て札（または現在表示中のカード）にネメシスカードがありません。", [{text:"閉じる", onClick:"closeMsgModal()"}]);
+                showModal("Reload 失敗", "捨て札（または現在表示中のカード）にネメシスカードがありません。", [{ text: "閉じる", onClick: "closeMsgModal()" }]);
                 return;
             }
 
@@ -758,49 +983,50 @@
             setTimeout(() => displayEl.classList.remove('animate-shuffle'), 500);
 
             render();
-            showModal("Reload 成功", "捨て札からネメシスカード1枚を山札に戻し、山札をシャッフルしました。", [{text:"OK", onClick:"closeMsgModal()"}]);
+            showModal("Reload 成功", "捨て札からネメシスカード1枚を山札に戻し、山札をシャッフルしました。", [{ text: "OK", onClick: "closeMsgModal()" }]);
         }
 
         // UNDO機能
         function undo() {
             if (state.history.length === 0) return;
-            
+
             // 直前の状態を取り出す
             const prevState = state.history.pop();
-            
+
             state.deck = [...prevState.deck];
             state.discard = [...prevState.discard];
             state.currentCard = prevState.currentCard;
             state.round = prevState.round;
-            
+
             render();
         }
-        
+
         // 最初からやり直す
         function confirmReset() {
             showModal(
-                "確認", 
-                "ゲームをリセットして人数選択画面に戻りますか？", 
-                [   
-                    {text:"キャンセル", onClick:"closeMsgModal()"},
-                    {text:"リセットする", primary:true, onClick:"closeMsgModal(); resetGame();"}
+                "確認",
+                "ゲームをリセットして人数選択画面に戻りますか？",
+                [
+                    { text: "キャンセル", onClick: "closeMsgModal()" },
+                    { text: "リセットする", primary: true, onClick: "closeMsgModal(); resetGame();" }
                 ]
             );
         }
-        
+
         function resetGame() {
             document.getElementById('setup-screen').style.display = 'flex';
             document.getElementById('game-screen').style.display = 'none';
+            updateCustomDeckUI();
         }
 
         // 汎用モーダル
         function showModal(title, content, buttons) {
             document.getElementById('msg-modal-title').innerText = title;
             document.getElementById('msg-modal-content').innerHTML = content;
-            
+
             const btnContainer = document.getElementById('msg-modal-buttons');
             btnContainer.innerHTML = '';
-            
+
             buttons.forEach(b => {
                 const btn = document.createElement('button');
                 btn.className = `modal-btn ${b.primary ? 'primary' : ''}`;
@@ -809,10 +1035,10 @@
                 btn.setAttribute('onclick', b.onClick);
                 btnContainer.appendChild(btn);
             });
-            
+
             document.getElementById('msg-modal').style.display = 'flex';
         }
-        
+
         function closeMsgModal() {
             document.getElementById('msg-modal').style.display = 'none';
         }
@@ -821,10 +1047,10 @@
         function updateButtons() {
             document.getElementById('undo-btn').disabled = state.history.length === 0;
             document.getElementById('peek-btn').disabled = state.deck.length === 0;
-            
+
             const hasNemesisInDiscard = state.discard.includes("Nemesis") || state.currentCard === "Nemesis";
             document.getElementById('reload-btn').disabled = !hasNemesisInDiscard;
-            
+
             const drawBtn = document.getElementById('draw-btn');
             if (state.deck.length === 0) {
                 drawBtn.innerText = "NEXT ROUND";
@@ -855,33 +1081,33 @@
             // 履歴（捨て札）リスト
             const historyList = document.getElementById('history-list');
             historyList.innerHTML = '';
-            
+
             // 捨て札 + 現在のカードをすべて表示する（最近のものから順に上に）
             // 実際に見える履歴としては、引いた順の逆がわかりやすい（一番上が最新のもの）
             const allDrawn = [...state.discard];
             if (state.currentCard) {
                 allDrawn.push(state.currentCard);
             }
-            
+
             // 下から上へ積み上げるイメージ（最新＝一番上）
             for (let i = allDrawn.length - 1; i >= 0; i--) {
                 const li = document.createElement('li');
                 li.className = 'history-item';
-                
+
                 const cardBadge = document.createElement('span');
                 cardBadge.className = COLOR_CLASSES[allDrawn[i]];
                 cardBadge.innerText = CARD_LABELS[allDrawn[i]];
-                
+
                 const turnNum = document.createElement('span');
                 turnNum.innerText = `#${i + 1}`;
                 turnNum.style.color = '#666';
-                
+
                 li.appendChild(turnNum);
                 li.appendChild(cardBadge);
-                
+
                 historyList.appendChild(li);
             }
-            
+
             if (allDrawn.length === 0) {
                 const li = document.createElement('li');
                 li.className = 'history-item';
@@ -894,4 +1120,5 @@
         }
     </script>
 </body>
+
 </html>
